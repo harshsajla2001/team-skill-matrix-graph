@@ -26,6 +26,7 @@ interface GraphCanvasProps {
     initialNodes: any[];
     initialEdges: any[];
     onNodeClick: (event: React.MouseEvent, node: any) => void;
+    onPaneClick?: (event: React.MouseEvent) => void;
     onConnect: (params: FlowConnection) => void;
     onEdgesDelete?: (edges: Edge[]) => void;
     onNodesDelete?: (nodes: any[]) => void;
@@ -35,6 +36,7 @@ const GraphCanvas = ({
     initialNodes,
     initialEdges,
     onNodeClick,
+    onPaneClick,
     onConnect,
     onEdgesDelete,
     onNodesDelete
@@ -62,6 +64,7 @@ const GraphCanvas = ({
                 onEdgesChange={onEdgesChange}
                 onConnect={onConnectInternal}
                 onNodeClick={onNodeClick}
+                onPaneClick={onPaneClick}
                 onEdgesDelete={onEdgesDelete}
                 onNodesDelete={onNodesDelete}
                 nodeTypes={nodeTypes}

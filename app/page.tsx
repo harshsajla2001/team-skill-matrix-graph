@@ -10,7 +10,7 @@ import AddSkillDialog from '@/components/AddSkillDialog';
 import AddConnectionDialog from '@/components/AddConnectionDialog';
 import { GraphData, Person, Skill, Connection, Proficiency } from '@/types/graph';
 import { getStoredData, saveData } from '@/lib/storage';
-import { convertDataToFlowElements, PROFICIENCY_COLORS } from '@/lib/graphUtils';
+import { applyBetterLayout, PROFICIENCY_COLORS } from '@/lib/graphUtils';
 import { Separator } from '@/components/ui/separator';
 
 export default function TeamSkillGraphPage() {
@@ -33,7 +33,7 @@ export default function TeamSkillGraphPage() {
   }, [data, isLoaded]);
 
   const { nodes, edges } = useMemo(() => {
-    const elements = convertDataToFlowElements(data);
+    const elements = applyBetterLayout(data);
 
     // Highlight logic
     if (selectedNode) {
@@ -196,11 +196,12 @@ export default function TeamSkillGraphPage() {
       {/* Main Content Area */}
       <div className="flex-1 flex overflow-hidden">
         {/* Graph Canvas */}
-        <div className="flex-1 relative" onClick={handlePaneClick}>
+        <div className="flex-1 relative">
           <GraphCanvas
             initialNodes={nodes}
             initialEdges={edges}
             onNodeClick={handleNodeClick}
+            onPaneClick={handlePaneClick}
             onConnect={(params: FlowConnection) => {
               if (params.source && params.target) {
                 addConnection({
